@@ -28,9 +28,8 @@ unless it is a parent node."
   :ensure t
   :config
   (setq-default
-   ;; ztree-diff-filter-list '("^\\." "__pycache__")
-   ztree-diff-filter-list '("\\.git" "/node_modules/" "/__pycache__/")
-   ztree-diff-dir-ignore-list '("/\\(__pycache__\\|\\.git\\|\\node_modules\\)")
+   ztree-diff-filter-list '("\\.git/" "/node_modules/" "/__pycache__/")
+   ztree-diff-dir-ignore-list '("/\\(__pycache__\\|\\.git\\|\\node_modules\\)/")
    ztree-draw-unicode-lines t
    )
 
@@ -42,9 +41,8 @@ unless it is a parent node."
 (with-eval-after-load 'ztree
   (defun ztree-diff-node-ignore-p (node) (dtymon::ztree-diff-node-ignore-p node))
   (setq-default
-   ;; ztree-diff-filter-list '("^\\." "__pycache__")
-   ztree-diff-filter-list '("\\.git" "/node_modules/" "/__pycache__/")
-   ztree-diff-dir-ignore-list '("/\\(__pycache__\\|\\.git\\|\\node_modules\\)")
+   ztree-diff-filter-list '("\\.git/" "/node_modules/" "/__pycache__/")
+   ztree-diff-dir-ignore-list '("/\\(__pycache__\\|\\.git\\|\\node_modules\\)/")
    ztree-draw-unicode-lines t
    ))
 
