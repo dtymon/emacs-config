@@ -105,4 +105,12 @@
     )
 )
 
+(with-eval-after-load 'lsp-javascript
+  ;; typescript-language-server still requires the legacy JS tsserver,
+  ;; which was removed from Typescript 7.
+  (lsp-dependency 'typescript
+                  '(:system "tsserver")
+                  '(:npm :package "typescript@6.0.3"
+                         :path "tsserver")))
+
 (provide 'setup-lsp-mode)
