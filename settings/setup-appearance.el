@@ -13,7 +13,8 @@
                         (3008 . 140)
                         (2560 . 150)
                         (1920 . 150)
-                        (1800 . 140))))
+                        (1800 . 140)
+                        (1710 . 140))))
     (or (cdr (assoc res resolution-sizes))
         (cdr (assoc width width-sizes))
         180)))
@@ -29,7 +30,8 @@
   :group 'dtymon-appearance
   :type 'symbol)
 
-(defcustom dtymon::font-family "M+CodeLat60 Nerd Font Mono"
+(defcustom dtymon::font-family "M Plus Code Latin 60"
+;;(defcustom dtymon::font-family "M+CodeLat60 Nerd Font Mono"
   "The default font family to use."
   :group 'dtymon-appearance
   :type 'string)
@@ -155,7 +157,7 @@
 
   ;; Replace the title bar with something more within our control
   (dolist (var '(default-frame-alist initial-frame-alist))
-    (add-to-list var (cons 'undecorated-round t))
+    (add-to-list var (cons 'undecorated t))
     )
   (setq-default header-line-format '("  " mode-line-buffer-identification))
 
