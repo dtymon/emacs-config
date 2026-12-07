@@ -30,8 +30,8 @@
   :group 'dtymon-appearance
   :type 'symbol)
 
-(defcustom dtymon::font-family "M Plus Code Latin 60"
-;;(defcustom dtymon::font-family "M+CodeLat60 Nerd Font Mono"
+;;(defcustom dtymon::font-family "M Plus Code Latin 60"
+(defcustom dtymon::font-family "M+CodeLat60 Nerd Font Mono"
   "The default font family to use."
   :group 'dtymon-appearance
   :type 'string)
@@ -111,6 +111,11 @@
    bidi-inhibit-bpa t
    bidi-paragraph-direction 'left-to-right
    )
+
+  ;; Ensure the base font family can be found
+  (unless (find-font (font-spec :family dtymon::font-family))
+    (display-warning 'dtymon-appearance
+                     (format "Font family not found: %s" dtymon::font-family)))
 
   ;; Set the default font
   (set-face-attribute 'default nil :family dtymon::font-family :height dtymon::font-size)
